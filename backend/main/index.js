@@ -47,7 +47,7 @@ const limiter = rateLimit({
     }
 })
 
-app.set("trust proxy", 1);
+app.set("trust proxy", 2);
 
 app.use(`/api/${process.env.ADMIN_POST_URI}/auth`, adminAuthRouter);
 app.use(`/api/${process.env.ADMIN_POST_URI}/product`, adminProductRouter);
@@ -57,7 +57,7 @@ app.use(`/api/${process.env.ADMIN_POST_URI}/coupon`, adminCouponRouter);
 app.use(`/api/${process.env.ADMIN_POST_URI}/user`, adminUserRouter);
 app.use(`/api/${process.env.ADMIN_POST_URI}/review`, adminReviewRouter);
 
-// app.use('/api', limiter);
+app.use('/api', limiter);
 app.use("/api/conversion", conversionRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/product", productRouter);
